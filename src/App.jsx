@@ -1,59 +1,71 @@
-import { useEffect, useState } from "react";
-import couple from "./assets/couple.jpg";
-
-// 3 February 2027, 12:00 AM IST (UTC+05:30), the same moment for every viewer
-const TARGET = new Date("2027-02-02T00:00:00+05:30").getTime();
-
-function remaining() {
-  const diff = Math.max(0, TARGET - Date.now());
-  const s = Math.floor(diff / 1000);
-  return {
-    done: diff === 0,
-    days: Math.floor(s / 86400),
-    hours: Math.floor((s % 86400) / 3600),
-    minutes: Math.floor((s % 3600) / 60),
-    seconds: s % 60,
-  };
-}
-
-function Unit({ value, label }) {
-  return (
-    <div className="arch">
-      <span className="num">{String(value).padStart(2, "0")}</span>
-      <span className="lab">{label}</span>
-    </div>
-  );
-}
+import React, { useEffect, useState } from 'react'
+import { T } from './data.js'
+import Akshata, { shower } from './components/Akshata.jsx'
+import { toggleMusic, preloadMusic } from './components/music.js'
+import {
+  Antarpaat, Hero, Countdown, Events, Family, Mandali, Saptapadi, Venue, Footer, PaithaniBorder,
+} from './components/Sections.jsx'
 
 export default function App() {
-  const [t, setT] = useState(remaining());
+  const [lang, setLang] = useState(() => {
+    try { return localStorage.getItem('shubh-vivah-lang') || 'mr' } catch { return 'mr' }
+  })
+  const [opened, setOpened] = useState(false)
+  const [music, setMusic] = useState(false)
+  const [hint, setHint] = useState(false)
+  const t = T[lang]
+
+  useEffect(() => { preloadMusic() }, [])
 
   useEffect(() => {
-    const id = setInterval(() => setT(remaining()), 1000);
-    return () => clearInterval(id);
-  }, []);
+    document.documentElement.lang = lang
+    try { localStorage.setItem('shubh-vivah-lang', lang) } catch {}
+  }, [lang])
+
+  useEffect(() => {
+    document.body.style.overflow = opened ? '' : 'hidden'
+    if (opened) {
+      setHint(true)
+      const id = setTimeout(() => setHint(false), 4500)
+      return () => clearTimeout(id)
+    }
+  }, [opened])
+
+  const playMusic = () => setMusic(toggleMusic())
 
   return (
-    <main>
-      <div className="photo">
-        <img src={couple} alt="Aniket and Meetali holding hands, surrounded by sparklers and mist" />
-      </div>
-      <p className="lead">Together with their families</p>
-      <h1>
-        Aniket<span className="amp">&amp;</span>Meetali
-      </h1>
-      <p className="date">are getting married on 2 February 2027</p>
-      {t.done ? (
-        <div className="done">Today is the day!</div>
-      ) : (
-        <div className="row" role="timer" aria-label="Time until the wedding">
-          <Unit value={t.days} label="days" />
-          <Unit value={t.hours} label="hours" />
-          <Unit value={t.minutes} label="minutes" />
-          <Unit value={t.seconds} label="seconds" />
-        </div>
-      )}
-      <p className="foot">We can't wait to celebrate with you.</p>
-    </main>
-  );
+    <div className={`app lang-${lang}`}>
+      <Akshata />
+      {!opened && <Antarpaat t={t} onOpen={{ music: () => !music && playMusic(), done: () => setOpened(true) }} />}
+
+      <main aria-hidden={!opened}>
+        <Hero t={t} />
+        <PaithaniBorder />
+        <Countdown t={t} lang={lang} />
+        <Events t={t} lang={lang} />
+        <Family t={t} lang={lang} />
+        <Mandali t={t} lang={lang} />
+        <Saptapadi t={t} lang={lang} />
+        <Venue t={t} lang={lang} />
+        <Footer t={t} />
+      </main>
+
+      <nav className={`controls ${opened ? '' : 'intro'}`} aria-label="controls">
+        <button className="ctl" onClick={() => setLang(lang === 'mr' ? 'en' : 'mr')} title="Language">
+          {t.lang}
+        </button>
+        <button className={`ctl ${music ? 'on' : ''}`} onClick={playMusic} title={t.music} aria-pressed={music}>
+          {music ? <span className="eq"><i /><i /><i /></span> : '♪'}
+        </button>
+        <button className="ctl" onClick={() => document.getElementById('venue')?.scrollIntoView({ behavior: 'smooth' })} title={t.locate}>
+          📍
+        </button>
+        <button className="ctl akshata-btn" onClick={() => shower(null, null, 160)} title="Akshata">
+          🌼
+        </button>
+      </nav>
+
+      <div className={`toast ${hint ? 'show' : ''}`}>{t.tapHint}</div>
+    </div>
+  )
 }
