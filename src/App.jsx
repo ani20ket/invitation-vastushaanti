@@ -7,9 +7,15 @@ import {
 } from './components/Sections.jsx'
 
 export default function App() {
-  const [lang, setLang] = useState(() => {
-    try { return localStorage.getItem('shubh-vivah-lang') || 'mr' } catch { return 'mr' }
-  })
+  // ?lang=en / ?lang=mr in the link wins, then the guest's earlier choice, then Marathi
+  const urlLang = new URLSearchParams(location.search).get('lang')
+  const savedLang = (() => { try { return localStorage.getItem('shubh-vivah-lang') } catch { return null } })()
+  const [lang, setLangState] = useState(() => (urlLang === 'en' || urlLang === 'mr' ? urlLang : savedLang || 'mr'))
+  const [chosen, setChosen] = useState(!!(urlLang || savedLang))
+  const setLang = (l) => { setLangState(l); setChosen(true) }
+  // browsers whose languages don't include Marathi/Hindi get a "Read in English" offer on the opening screen
+  const readsDevanagari = (navigator.languages || [navigator.language || '']).some((l) => /^(mr|hi)\b/i.test(l))
+  const offerEnglish = !chosen && !readsDevanagari && lang === 'mr'
   const [opened, setOpened] = useState(false)
   const [music, setMusic] = useState(false)
   const [hint, setHint] = useState(false)
@@ -19,8 +25,8 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    try { localStorage.setItem('shubh-vivah-lang', lang) } catch {}
-  }, [lang])
+    if (chosen) try { localStorage.setItem('shubh-vivah-lang', lang) } catch {}
+  }, [lang, chosen])
 
   useEffect(() => {
     document.body.style.overflow = opened ? '' : 'hidden'
@@ -36,7 +42,13 @@ export default function App() {
   return (
     <div className={`app lang-${lang}`}>
       <Akshata />
-      {!opened && <Antarpaat t={t} onOpen={{ music: () => !music && playMusic(), done: () => setOpened(true) }} />}
+      {!opened && (
+        <Antarpaat
+          t={t}
+          onOpen={{ music: () => !music && playMusic(), done: () => setOpened(true) }}
+          onEnglish={offerEnglish ? () => setLang('en') : null}
+        />
+      )}
 
       <main aria-hidden={!opened}>
         <Hero t={t} />

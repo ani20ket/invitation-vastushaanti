@@ -17,6 +17,7 @@ npm run build    # static site in dist/ (relative paths — host anywhere, e.g. 
 - **Temple bells**: tap the brass bells in the header to ring them.
 - **Exact map pins**: the निवास (Nashik) and विवाहस्थळ (Dhule) buttons open the same Google Maps links as the QR codes on the printed card.
 - **Marathi ⇄ English** toggle, with Devanagari numerals in Marathi mode.
+- **Language links**: `?lang=en` opens the invite in English, `?lang=mr` in Marathi. Browser auto-translation is switched off (it garbles names), and phones not set to Marathi/Hindi see a "Read in English" button on the opening screen instead.
 - Swaying **toran** (mango leaves and marigolds), a rotating mandala, a Paithani border, a kalash, and diyas. All are hand-built SVGs.
 - **Countdown** with flickering diyas, plus an **.ics** download to add the date to a calendar.
 - **Event flip cards**: Sakharpuda, Haldi, Seemant Poojan, Sangeet, Lagna, and Reception, each with its dress code.

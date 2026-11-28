@@ -7,7 +7,7 @@ import useReveal from '../hooks/useReveal.js'
 import ganesh from '../assets/ganesh.webp'
 
 /* ───────────── Antarpaat: the cloth held between bride & groom ───────────── */
-export function Antarpaat({ t, onOpen }) {
+export function Antarpaat({ t, onOpen, onEnglish }) {
   const [stage, setStage] = useState(-1) // -1 idle, 0..2 mangalashtak lines, 3 dropping
   const start = () => {
     if (stage !== -1) return
@@ -52,6 +52,16 @@ export function Antarpaat({ t, onOpen }) {
           <div className="hand right" />
         </div>
         {stage === -1 && <p className="antarpaat-hint">{t.antarpaatHint}</p>}
+        {stage === -1 && onEnglish && (
+          <button
+            className="lang-offer"
+            onClick={(e) => { e.stopPropagation(); onEnglish() }}
+            onKeyDown={(e) => e.stopPropagation()}
+            lang="en"
+          >
+            Read in English →
+          </button>
+        )}
       </div>
     </div>
   )
