@@ -410,7 +410,7 @@ export function Footer({ t }) {
         <p className="aaher" data-reveal>{t.aaher}</p>
         <div className="humble-names" data-reveal>{t.humbleNames.map((l) => <p key={l}>{l}</p>)}</div>
         <p className="hashtag" data-reveal>{WEDDING.hashtag}</p>
-        <Swastik size={40} color="#d4a23a" />
+        <Swastik size={56} color="#d4a23a" />
       </div>
     </footer>
   )

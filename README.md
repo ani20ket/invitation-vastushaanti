@@ -34,3 +34,8 @@ npx vercel --prod   # live
 The site asks search engines not to index it (meta tag, `public/robots.txt`, and an `X-Robots-Tag` header in `vercel.json`), so only people with the link will find it.
 
 To re-encode a new track on macOS: `afconvert -f m4af -d aac -b 128000 input.mp3 public/music/shehnai.m4a`
+
+## Credits
+- Swastik shape: [HinduSwastika.svg](https://commons.wikimedia.org/wiki/File:HinduSwastika.svg), Wikimedia Commons, public domain.
+- Ganesh image: cropped from the family's printed invitation card.
+- Fonts: Amita (patched for Marathi shaping), Rozha One, Laila, Tillana, Mukta, Cormorant Garamond, all SIL Open Font License.
