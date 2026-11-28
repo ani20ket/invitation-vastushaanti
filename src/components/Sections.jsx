@@ -279,11 +279,14 @@ export function Family({ t, lang }) {
         <p className="sneh-note">{t.snehNote}</p>
       </div>
 
-      <div className="relatives" data-reveal>
-        <ul>{left.map((n) => <li key={n[0]}>{L(n)}</li>)}</ul>
-        <span className="rel-divider" aria-hidden="true" />
-        <ul>{right.map((n) => <li key={n[0]}>{L(n)}</li>)}</ul>
-      </div>
+      {/* One list in reading order (left 1, right 1, left 2, right 2 …).
+          Desktop pins each name to its column; phones show them in this order. */}
+      <ul className="relatives" data-reveal>
+        {Array.from({ length: Math.max(left.length, right.length) }, (_, i) => [
+          left[i] && <li key={left[i][0]} className="rel-l">{L(left[i])}</li>,
+          right[i] && <li key={right[i][0]} className="rel-r">{L(right[i])}</li>,
+        ])}
+      </ul>
       <p className="young" data-reveal>{young.map(L).join(', ')}</p>
 
       <div className="ribbon" data-reveal>
