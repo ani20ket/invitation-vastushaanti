@@ -242,6 +242,7 @@ export const ROLES = [
       ['सौ. रोहिणी व श्री. अरविंद मोतीरामशेठ दुसाने', 'Sau. Rohini & Shri. Arvind Motiramsheth Dusane'],
       ['सौ. वैशाली व श्री. श्रीपाद भागवतशेठ भालेराव', 'Sau. Vaishali & Shri. Shripad Bhagwatsheth Bhalerao'],
       ['सौ. भारती व श्री. कल्पेश गजाननशेठ मैंद', 'Sau. Bharati & Shri. Kalpesh Gajanansheth Maind'],
+      ['सौ. कविता व श्री. भाऊदास मोतीरामशेठ दुसाने', 'Sau. Kavita & Shri. Bhaudas Motiramsheth Dusane']
     ],
   },
   {
